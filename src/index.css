@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-brand: #1463FF;
+  --color-brand-dark: #0D4ED1;
+  --color-brand-bright: #3B82F6;
+  --color-brand-soft: #EBF2FF;
+  --color-brand-border: #BDD4FF;
+  --color-navy: #081B41;
+  --color-navy-mid: #10285C;
+  --color-canvas: #F0F5FF;
+  --color-surface: #FFFFFF;
+  --color-line: #DCE6FA;
+  --color-line-strong: #C2D3F5;
+  --color-ink: #0B1D47;
+  --color-ink-muted: #4B5F8A;
+  --color-ink-subtle: #6C7FA6;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth modern scrollbar matching icy navy-blue theme */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C2D3F5;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9BB4E8;
+}
+
+/* Range slider matching royal blue */
+input[type="range"].dc-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  background: #DCE6FA;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].dc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #1463FF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(8, 27, 65, 0.28);
+  cursor: pointer;
+}
+
+input[type="range"].dc-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #1463FF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(8, 27, 65, 0.28);
+  cursor: pointer;
+}
+
+/* Silky entry splash keyframes */
+@keyframes dcTitleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.96);
+    letter-spacing: 0.08em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: -0.025em;
+  }
+}
+
+@keyframes dcLogoIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes dcLineExpand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dcProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.anim-dc-title {
+  animation: dcTitleIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-dc-logo {
+  opacity: 0;
+  animation: dcLogoIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
+}
+
+.anim-dc-line {
+  opacity: 0;
+  transform-origin: center;
+  animation: dcLineExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+}
+
+.anim-dc-progress {
+  transform-origin: left;
+  animation: dcProgressFill 1.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-dc-title,
+  .anim-dc-logo,
+  .anim-dc-line,
+  .anim-dc-progress {
+    animation-duration: 0.01ms !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
